@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Amp'd agent training</title>
+<meta name="claude:search" content="Interactive onboarding for call agents learning the Amp'd Legal CRM. Agents work a practice lead in a clickable copy of the lead screen, complete ten missions, look up features and rebuttals, follow a two-day plan and take a quiz. Bright violet and magenta. Also: CRM simulator, call center training, new hire guide.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#160524);--ink:light-dark(#241532,#f3eafa);--soft:light-dark(#f7edff,#241036);--mute:light-dark(#655673,#c0adcf);--line:light-dark(#e2d2ef,#46295f);--v:#a800f5;--vt:light-dark(#8a00cc,#df8bff);--deep:#2c0748;--mag:#f04bf5;--go:#0a7d4c;--no:#d02430}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Chakra Petch",Inter,sans-serif;line-height:1.08;margin:0;text-wrap:balance}h1{font-size:clamp(32px,5vw,50px)}h2{font-size:clamp(28px,4vw,40px)}h3{font-size:20px}
+p{margin:0;max-width:68ch}button,input,textarea,select{font:inherit}button{cursor:pointer}
+.band{padding:clamp(36px,5vw,68px) max(16px,calc((100% - 1200px)/2))}.soft{background:var(--soft)}.lead{color:var(--mute);margin:12px 0 28px}
+:focus-visible{outline:3px solid var(--mag);outline-offset:2px}
+.scroll{display:flex;gap:8px;overflow-x:auto}.scroll a{flex:none}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.hero{background:var(--deep);color:#fff;padding-top:28px}.hero>p{color:#e2cdf2;margin:10px 0 18px}
+nav a{color:#fff;text-decoration:none;padding:10px 14px;border:1px solid #6b3d8c;border-radius:8px;font-weight:500}nav a:hover{background:#451568}
+nav{margin-bottom:26px}
+.coach{background:var(--mag);color:#26003a;border-radius:12px 12px 0 0;padding:14px 18px;display:flex;gap:8px 18px;align-items:center;flex-wrap:wrap}.coach div{flex:1 1 300px}.coach b{display:block;font-size:18px}.coach button{min-height:44px;border:2px solid #26003a;background:none;color:#26003a;border-radius:8px;padding:0 14px;font-weight:600}
+.dots{flex:none!important;display:flex;gap:5px}.dots i{width:14px;height:14px;border-radius:50%;border:2px solid #26003a}.dots .on{background:#26003a}
+#sim{color-scheme:light;background:#eee9f2;color:#3a3f4c;border-radius:0 0 12px 12px;padding:14px;display:grid;gap:14px;grid-template-columns:minmax(0,1fr) minmax(0,1.75fr) minmax(0,1fr);align-items:start}
+#sim .col{display:grid;gap:14px}#sim section{background:#fff;border-radius:10px;padding:16px;position:relative}
+#sim section.hot{box-shadow:0 0 0 4px var(--mag)}
+#sim h3{font:700 17px/1.3 Inter,sans-serif;display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+#sim .b{background:var(--v);color:#fff;border:0;border-radius:6px;min-height:44px;padding:6px 14px;font-weight:600;width:100%;margin-top:6px}#sim .b:hover{filter:brightness(.88)}#sim .g{background:var(--go)}#sim .r{background:var(--no)}#sim .o{background:#fff;color:#8a00cc;border:1px solid #a800f5}
+#sim .q{flex:none;width:44px;height:44px;margin:-10px -10px -10px 0;border:0;background:none;color:#8a00cc;font-weight:700}#sim .q span{display:grid;place-items:center;width:26px;height:26px;margin:auto;border:2px solid;border-radius:50%;font-size:14px}
+#sim label{display:block;font-weight:600;font-size:14px;margin-top:8px}#sim input,#sim textarea,#sim select{width:100%;font-size:16px;min-height:44px;padding:8px 12px;border:1px solid #b9adc6;border-radius:8px;background:#fff;color:#241532;margin-top:4px}
+#sim .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}#sim .msg{background:#f0ecf4;border-radius:6px;padding:8px 12px;margin-bottom:8px;font-size:14px;overflow-wrap:anywhere}#sim .empty{border:2px dashed #cfc4da;border-radius:8px;text-align:center;padding:12px;font-size:15px}
+#sim .main{padding:0;overflow:hidden}.bar{height:16px;background:#ddd5e4}.bar i{display:block;height:100%;background:var(--v);color:#fff;font:600 13px/16px Inter;text-align:center;transition:width .3s;min-width:34px}
+.sh{background:#e1f1fd;display:grid;grid-template-columns:70px 1fr 70px;align-items:center;min-height:60px;text-align:center;font-weight:700;font-size:19px}.sh button{border:0;background:none;color:#4a1fc0;min-height:44px}
+.say{border:1px solid var(--v);border-radius:8px;margin:18px;padding:18px}.say p+p{margin-top:12px}.say p::before{content:"›";color:#4a1fc0;font-weight:700;margin-right:8px}
+.ans{max-width:290px;margin:0 auto 20px;padding:0 12px}.hint{margin:0 18px 18px;background:#fff7d6;border-radius:8px;padding:10px 14px;font-size:15px;color:#3b3210}
+#sim dl{margin:0;font-size:14px;display:grid;grid-template-columns:auto 1fr;gap:4px 10px}#sim dt{color:#665d70}#sim dd{margin:0;font-weight:600;text-align:right;overflow-wrap:anywhere}
+.hist{margin:0;padding-left:20px;font-size:14px}.purp{background:#6d28d9;color:#fff;border-radius:8px;padding:12px}
+.fine{font-size:14px;color:#e2cdf2;margin-top:12px!important}
+@media(max-width:980px){#sim{grid-template-columns:1fr 1fr}#sim .mid{grid-column:1/-1;order:-1}}@media(max-width:560px){#sim{grid-template-columns:minmax(0,1fr);padding:8px}}
+</style>
+<header class="band hero">
+<nav class="scroll" aria-label="Sections"><a href="#practice">Practice</a><a href="#start">Start a call</a><a href="#features">Features</a><a href="#colors">Buttons</a><a href="#rebuttals">Rebuttals</a><a href="#handoff">Hand-off</a><a href="#plan">Two-day plan</a><a href="#quiz">Quiz</a></nav>
+<h1 id="practice">Learn Amp'd by working a lead</h1>
+<p>This is a practice copy of the lead screen. Click anything: nothing here is saved to Amp'd or sent to anyone. Complete all ten missions and you'll know your way around a call.</p>
+<div class="coach" id="coach" aria-live="polite"></div>
+<div id="sim"></div>
+<p class="fine">Practice lead: the name, number and details are made up. Press ? on any panel for a quick explanation.</p>
+</header>
+
+<style>
+.ways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;background:var(--line);border-block:2px solid var(--line)}.ways div{background:var(--bg);padding:22px 20px 22px 0}.ways div+div{padding-left:20px}.ways h3{color:var(--vt);margin-bottom:8px}
+.steps{margin:28px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}.steps li{border-top:6px solid var(--v);padding-top:12px}.steps b{display:block}
+@media(max-width:760px){.ways{grid-template-columns:1fr}.ways div,.ways div+div{padding:18px 0}.steps{grid-template-columns:1fr 1fr}}
+</style>
+<section class="band" id="start"><h2>Every call starts on Lead Scripts</h2>
+<p class="lead">Open the menu, choose MVA under Lead Scripts, then pick the button that matches the call.</p>
+<div class="ways"><div><h3>Outbound call</h3><p>You're dialing the lead.</p></div><div><h3>Inbound call</h3><p>The lead is calling in.</p></div><div><h3>Transfer call</h3><p>The lead is being passed to you by someone else.</p></div></div>
+<ol class="steps"><li><b>Press Outbound call</b>A small form opens.</li><li><b>Enter the LP Lead ID</b>No ID? Use the phone number field below it.</li><li><b>Press Start outbound script</b>The lead screen opens.</li><li><b>Check what's already there</b>A number already in Amp'd reopens its existing record, so read the notes and script history before you speak.</li></ol>
+<p style="margin-top:26px"><b>Finding a lead again:</b> search the Lead Scripts table, then press View. The table only shows the dates in the date box, about the last month by default. If a lead seems missing, widen the dates first.</p>
+</section>
+
+<style>
+.find{width:100%;max-width:460px;min-height:48px;font-size:16px;padding:8px 14px;border:2px solid var(--v);border-radius:8px;background:var(--bg);color:var(--ink);margin-bottom:22px}
+#flist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 44px}#flist article{border-top:1px solid var(--line);padding:18px 0 22px}#flist h3{color:var(--vt);margin-bottom:6px}#flist ul{margin:8px 0;padding-left:20px}.watch{font-weight:600}
+@media(max-width:700px){#flist{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band soft" id="features"><h2>What each feature does</h2><p class="lead">Keep this open during your first calls. Type what you need to do, such as "callback" or "spelling".</p>
+<label for="ff"><b>Find a feature</b></label><br><input class="find" id="ff" type="search" placeholder="callback, passenger, spelling"><div id="flist"></div></section>
+
+<style>
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.cols div{padding:28px 24px;color:#fff}.cols h3{font-size:26px;margin-bottom:8px}
+@media(max-width:700px){.cols{grid-template-columns:1fr}}
+</style>
+<section class="band" id="colors"><h2>Read the button before you click it</h2><p class="lead">The color tells you more than the word. "No" is green on some steps and red on others.</p>
+<div class="cols"><div style="background:var(--go)"><h3>Green</h3><p>The answer that keeps the lead moving. Example: "No" to already having an attorney.</p></div><div style="background:var(--no)"><h3>Red</h3><p>An answer that can take the lead off the qualifying path. Example: "Yes" to already being paid a settlement. Confirm it with the lead first.</p></div><div style="background:#8a00cc"><h3>Purple</h3><p>Information the law firm needs. Neither answer is better. Example: passenger or driver.</p></div></div>
+<p style="margin-top:22px"><b>Always record what the lead said.</b> Never pick green just to keep a call going. If you misclick, press Back at the top left of the step.</p></section>
+
+<style>
+#rlist details{border-top:1px solid var(--line)}#rlist summary{min-height:52px;padding:14px 0;font-weight:600;cursor:pointer}#rlist p{padding:0 0 18px 20px}
+</style>
+<section class="band soft" id="rebuttals"><h2>Rebuttals are under every question</h2><p class="lead">Scroll down below the script card and they're there, with no need to leave the call. Practice finding the right one fast.</p>
+<label for="rf"><b>What did the lead say?</b></label><br><input class="find" id="rf" type="search" placeholder="busy, money, not hurt"><div id="rlist"></div></section>
+
+<style>
+.hand{background:var(--deep);color:#fff}.hand .lead{color:#e2cdf2}.hand .steps li{border-color:var(--mag)}.hand .steps{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:760px){.hand .steps{grid-template-columns:1fr}}
+</style>
+<section class="band hand" id="handoff"><h2>Qualify in Amp'd, transfer in Five9</h2><p class="lead">Your job ends when a qualified lead is talking to the law firm.</p>
+<ol class="steps"><li><b>Finish the script</b>Confirm the email, then state, city, zip and street address.</li><li><b>Read the final screen</b>Follow any instructions it shows before you do anything else.</li><li><b>Transfer in Five9</b>The call moves in the dialer, not in Amp'd. Tell the lead who they're about to speak with.</li><li><b>Close it out</b>Add a note, then set the disposition. If the lead doesn't qualify, the last screen can tell you which one to use, such as "Wrong Number".</li></ol></section>
+
+<style>
+.days{display:grid;grid-template-columns:1fr 1fr;gap:44px}.days h3{font-size:26px;color:var(--vt);margin-bottom:8px}.tick{display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--line);cursor:pointer}.tick input{flex:none;width:24px;height:24px;accent-color:var(--v);margin:0}
+@media(max-width:700px){.days{grid-template-columns:1fr}}
+</style>
+<section class="band" id="plan"><h2>On the phones by day two</h2><p class="lead">A suggested plan. Ticks are remembered in this browser only.</p><div class="days" id="days"></div></section>
+
+<style>
+#qz fieldset{border:0;border-top:1px solid var(--line);margin:0;padding:18px 0}#qz legend{font-weight:700;float:left;width:100%;margin-bottom:8px}#qz .opt{clear:both;display:block;width:100%;text-align:left;min-height:48px;margin-top:8px;padding:10px 14px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}#qz .ok{background:var(--go);color:#fff}#qz .bad{background:var(--no);color:#fff}#qz p{margin-top:10px}.score{font:700 28px "Chakra Petch",sans-serif;margin:20px 0 12px}.again{min-height:46px;padding:0 20px;border:0;border-radius:8px;background:#8a00cc;color:#fff;font-weight:600}
+</style>
+<section class="band soft" id="quiz"><h2>Ready for live calls?</h2><p class="lead">Eight questions. Aim for all eight, and retake it as often as you like.</p><div id="qz"></div><p class="score" id="score" aria-live="polite"></p><button class="again" id="again">Start the quiz over</button></section>
+
+<script>{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+// type: [label, colour] g=green r=red p=purple. Remove a line to drop a step from the practice script.
+const yes=[['Yes','g'],['No','r']],no=[['Yes','r'],['No','g']],pp=[['Yes','p'],['No','p']];
+const STEPS=[
+{h:'Confirmation',t:'Name confirmation',p:0,s:['Hello! This is Sarah calling on behalf of the Auto Accident Team.','Am I speaking with {name}?'],a:yes},
+{h:'Questions',t:'Agree to Questions',p:5,s:['Thanks, {first}. I want to let you know this call is being recorded for quality assurance purposes.',"I'm calling regarding the inquiry you recently submitted on our website about your accident.","I'm here to help you find the legal representation you need. Can I ask you a few questions to get started?"],a:yes},
+{h:'Accident',t:'Accident confirmation',p:7,s:['Great, so I just wanted to confirm you were in a car accident in the last 2 years?'],a:yes},
+{h:'Accident State',t:'State of Auto Accident',p:12,s:["I'm sorry to hear this, let's see if we can get you some help.",'I see your submission indicated your accident happened in Florida, is that the case?'],f:'state',n:'The lead indicated Florida as the state on the form. For this practice, the lead tells you it was Georgia.'},
+{h:'Language',t:'Language',p:18,s:['Select the spoken language'],a:[['ENGLISH','g'],['SPANISH','g']]},
+{h:'Accident Date',t:'Date of Auto Accident',p:19,s:['Could you please specify the date when the auto accident occurred?'],f:'date'},
+{h:'Payment/Settlement',t:'Payment Or Settlement',p:20,s:['Did you receive a payment or settlement for this accident?'],a:no},
+{h:'Passenger or Driver',t:'Passenger or Driver',p:22,s:['Were you a Passenger or the Driver?'],a:[['Passenger','p'],['Driver','p']]},
+{h:'Minor Victim',t:'Was Victim a Minor',p:23,s:['Was the victim a minor? (Under Age 18)'],a:pp},
+{h:'Attorney',t:'Attorney Information',p:24,s:['Have you retained an attorney for this accident, or has any law firm previously declined to represent you in writing?'],a:no},
+{h:'Injured',t:'Injured In Accident',p:24,s:['Were you injured because of this motor vehicle accident?'],a:yes},
+{h:'Injury',t:'Injury Result',p:26,s:['Did the injury result in hospitalization, surgery, or permanent disability?'],a:[['Yes - Severe Injury','p'],['No - Minor Injury','p'],['No treatment','p']],n:'In Amp\'d, this step lists examples of severe injuries, such as brain or spinal injuries and amputations. Use the list if you are unsure.'},
+{h:'Treatment Date',t:'Medical Treatment Date',p:28,s:["I'm so sorry to hear you went through this {first}, and I hope you're feeling better.",'Do you recall the date you first sought treatment for injuries related to this accident?'],f:'date',n:'Amp\'d repeats the accident date here, so you can check that treatment came on or after it.'},
+{h:'Additional Treatment',t:'Additional Treatment',p:30,s:['How many additional times did you see the doctor or receive any kind of medical treatment or physical therapy?'],a:[['None','p'],['1 time','p'],['2 times','p'],['3 times or more','p']]},
+{h:'Treatment Gap',t:'30-Day Treatment Gap',p:31,s:['Between your treatments, was there a gap longer than 30 days?'],a:[['No','p'],['Yes','p']],n:'Look closely: "No" comes first on this step.'},
+{h:'Police Report',t:'Police Report Filed',p:32,s:['Do you have a police report for the accident?'],a:pp},
+{h:'Vehicle Type',t:'Type of Vehicle',p:33,s:['What type of vehicle was the other party driving?'],a:['Delivery van','Tractor trailer','Bus / Public Transport','Rideshare vehicle','Company-owned car/truck','Personal Car'].map(x=>[x,'p'])},
+{h:'At Fault',t:'At Fault For Accident',p:34,s:['Were you found at fault or received a ticket/citation for this accident?'],a:no},
+{h:'Accident Description',t:'Accident Description',p:34,s:['Can you please describe the accident?','What kind of accident was it?'],f:'desc',n:'You need at least 20 characters, an accident type and a specific type before you can continue.'},
+{h:'Vehicle damage',t:'Vehicle damage',p:40,s:['How damaged was your car?','Was it just a few scratches, or would you say there\'s at least $1000 worth of damage?'],a:[['Minimal damage','p'],['>$1K worth of damage','p']]},
+{h:'At fault insurance',t:'At fault insurance',p:45,s:['Did the at fault driver have valid insurance at the time of the accident?'],a:pp},
+{h:'UIM',t:'Accident Coverage',p:50,s:['Did you have uninsured/under-insured motorist coverage at the time of the accident?'],a:yes},
+{h:'Email',t:'Email Information',p:90,s:['Thank you {first} for taking a few moments to get these questions answered.','I have your email listed as jordan@example.com. Is that correct?'],a:pp,n:'If the email address is incorrect, the next step asks for the right one.'},
+{h:'Address',t:'Residential Information',p:93,s:['Thank you, and what is your state of residence, city, zip code and street address?'],f:'addr'}];
+const MIS=[
+['name','Confirm who you\'re speaking with','Read the pink-bordered card aloud, then press Yes.','main'],
+['fix','Fix a misspelled name','The lead spells it Jordan, not Jordon. Press Fix Lead Name.','name'],
+['state','Correct the state','Keep going to State of Auto Accident, read the yellow agent note, and choose the state the lead tells you.','main'],
+['back','Go back one step','Pretend you misclicked. Press Back at the top left of the script.','main'],
+['note','Leave a note','Write what the next person needs to know, then press Add.','notes'],
+['call','Schedule a callback','The lead wants a call tomorrow. Set the time in Eastern, then Save.','call'],
+['sms','Send a text','Open New SMS, write a short message and press Send.','sms'],
+['pass','Add a passenger','The lead\'s sister was in the car. Add her under Passengers.','pass'],
+['down','Add a downline','The lead also mentions a dog bite. Add that case type.','down'],
+['done','Finish the script','Work through to the address step and press Continue.','main']];
+const HELP={notes:'Notes are stamped with your name and the time. Everyone who opens the lead can see them.',call:'Books a callback. Times are Eastern, so convert first.',email:'Sends an email to the address on file.',hist:'Every step completed so far.',data:'What the lead\'s web form said, plus each answer you record. Check it before you dial.',name:'Corrects the lead\'s name, and the victim\'s name if that is someone else.',down:'Adds another case type to the same lead.',pass:'Gives each person in the car their own record.',files:'Sends the lead a link to upload photos or documents. Files appear here.',sms:'Shows the text history and sends new texts. If the lead has replied STOP, don\'t text them.',main:'Read the card aloud, then record the answer.'};
+const fresh=()=>({i:0,log:[],m:{},open:'',first:'Jordon',last:'Reyes',notes:[],call:'',sms:[],mail:0,pass:[],down:[],link:0,dq:0,end:0,data:{},d:{},help:''});
+let S=fresh(),P={t:{},q:{}};
+try{const j=JSON.parse(localStorage.ampdTraining||'0');if(j){S={...fresh(),...j.S};P={...P,...j.P}}}catch(e){}
+const save=()=>{try{localStorage.ampdTraining=JSON.stringify({S,P})}catch(e){}};
+const btn=(l,a,c='',v='')=>`<button class="b ${c}" data-a="${a}" data-v="${esc(v)}">${esc(l)}</button>`;
+const inp=(id,l,ph='',t='text')=>`<label for="${id}">${l}</label><input id="${id}" type="${t}" placeholder="${ph}" value="${esc(S.d[id])}">`;
+const area=(id,l)=>`<label for="${id}">${l}</label><textarea id="${id}" rows="3">${esc(S.d[id])}</textarea>`;
+const pair=(a,l)=>`<div class="two">${btn('Cancel','open','o')}${btn(l,a)}</div>`;
+const sel=(id,l,o)=>`<label for="${id}">${l}</label><select id="${id}">${o.map(x=>`<option ${S.d[id]===x?'selected':''}>${x}</option>`).join('')}</select>`;
+const next=()=>MIS.find(m=>!S.m[m[0]]);
+const pan=(k,t,b)=>`<section class="${next()?.[3]===k?'hot':''}"><h3>${t}<button class="q" id="q-${k}" data-a="help" data-v="${k}" aria-label="What is ${t}?"><span>?</span></button></h3>${b}</section>`;
+const fill=s=>esc(s).replace('{name}','<b>'+esc(S.first+' '+S.last)+'</b>').replace('{first}','<b>'+esc(S.first)+'</b>');
+function script(){
+ const hot=next()?.[3]==='main'?'hot':'',s=STEPS[S.i];let t,p,b,back=S.log.length||S.dq||S.end;
+ if(S.end){t='Script complete';p=100;b='<div class="say"><p>Every question is answered. On a live call, follow the final screen, then transfer in Five9.</p></div><div class="ans">'+btn('Practice again','reset')+'</div>'}
+ else if(S.dq){t='Off the qualifying path';p=s.p;b='<div class="say"><p>You chose a red answer. On a live call this can end the script and tell you which disposition to set.</p></div><div class="hint">Was that what the lead said? If not, press Back.</div>'}
+ else{t=s.t;p=s.p;let f='';
+  if(s.a)f=s.a.map(x=>btn(x[0],'ans',x[1],x[0])).join('');
+  if(s.f==='state')f=sel('st','Select the state',['Florida','Georgia','Arizona','Michigan','Texas'])+btn('Continue','state');
+  if(s.f==='date')f=inp('dt'+S.i,'Date','','date')+btn('Continue','date');
+  if(s.f==='desc')f=area('ds','Description (at least 20 characters)')+sel('ty','Type of accident',['Choose','Vehicle vs Vehicle','Pedestrian vs Vehicle'])+sel('sp','Specific type',['Choose','Defendant rear-ends Plaintiff','Defendant runs a red light or stop sign','Collision in a parking lot','Other'])+btn('Continue','desc');
+  if(s.f==='addr')f=inp('a1','State of residence')+inp('a2','City')+inp('a3','Zip code')+inp('a4','Street address')+btn('Continue','addr');
+  b=`<div class="say">${s.s.map(x=>`<p>${fill(x)}</p>`).join('')}</div><div class="ans">${f}${S.err?`<p role="alert" style="color:#b01020;margin-top:8px">${esc(S.err)}</p>`:''}</div>${s.n?`<div class="hint"><b>Notes for agent:</b> ${esc(s.n)}</div>`:''}`}
+ return `<section class="main ${hot}"><div class="bar"><i style="width:${p}%">${p}%</i></div><div class="sh">${back?'<button data-a="back">↩ Back</button>':'<span></span>'}<span>${t}</span><span style="font-size:13px;color:#285e95">MVA</span></div>${b}</section>`}
+function draw(){
+ const n=next(),c=Object.keys(S.m).length,O=k=>S.open===k;
+ $('coach').innerHTML=`<div><b>${n?`Mission ${MIS.indexOf(n)+1}: ${n[1]}`:'All ten missions complete'}</b>${S.help?esc(HELP[S.help]):n?n[2]:'Take the quiz next, or practice again.'}</div><div class="dots" role="img" aria-label="${c} of 10 missions done">${MIS.map(m=>`<i class="${S.m[m[0]]?'on':''}"></i>`).join('')}</div><button data-a="reset">Start over</button>`;
+ $('sim').innerHTML='<div class="col">'+
+ pan('notes','Notes',S.notes.map(x=>`<div class="msg">You: ${esc(x)}</div>`).join('')+(O('notes')?area('nt','Add a note')+pair('note','Add'):btn('+ Add note','open','','notes')))+
+ pan('call','Scheduled Call',S.call?`<div class="msg">${esc(S.call)}</div>`+btn('Edit','open','','call'):O('call')?'':'<div class="empty">No Scheduled Call</div>'+btn('Add','open','','call'))
+  .replace('</section>',(O('call')?inp('cd','Date and time (Eastern)','','datetime-local')+sel('cl','List',['Practice list'])+pair('call','Save'):'')+'</section>')+
+ pan('email','Email',(S.mail?`<div class="msg">${S.mail} practice email${S.mail>1?'s':''} sent</div>`:'')+(O('email')?inp('es','Subject')+area('em','Message')+pair('email','Send'):btn('+ New email','open','','email')))+
+ pan('hist','Script History',S.log.length?`<ol class="hist">${S.log.map(i=>`<li>${STEPS[i].h}</li>`).join('')}</ol>`:'<div class="empty">Nothing answered yet</div>')+'</div><div class="col mid">'+script()+
+ pan('data','Lead data','<dl>'+Object.entries({name:S.first+' '+S.last,phone:'(555) 010-0142',email:'jordan@example.com','Accident State':'Florida (from form)',...S.data}).map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')+'</dl>')+'</div><div class="col">'+
+ pan('name','Lead name',O('name')?inp('f1','First name')+inp('f2','Last name')+pair('fix','Save'):btn('Fix Lead Name','open','','name'))+
+ pan('down','Verticals',`<div class="purp"><b>MVA</b><br>Active</div>`+S.down.map(x=>`<div class="msg" style="margin-top:8px">${esc(x)}: New</div>`).join('')+(O('down')?['SSDI','WC','Product Liability','Premises Liability','Dog Bite'].filter(x=>!S.down.includes(x)).map(x=>btn(x,'down','o',x)).join(''):btn('+ Add downline','open','o','down')))+
+ pan('pass','Passengers',(S.pass.length?S.pass.map(x=>`<div class="msg">${esc(x)}</div>`).join(''):O('pass')?'':'<div class="empty">No passengers added</div>')+(O('pass')?inp('p1','First name')+inp('p2','Last name')+inp('p3','Phone (optional)','Blank uses the same number','tel')+pair('pass','Add'):btn('+ Add','open','','pass')))+
+ pan('files','Uploaded Files',`<div class="empty">${S.link?'Practice link sent. Waiting for files':'No files added'}</div>`+btn('Send Upload Link','link'))+
+ pan('sms','SMS',S.sms.map(x=>`<div class="msg">${esc(x)}</div>`).join('')+(O('sms')?area('sm','Message')+pair('sms','Send'):btn('+ New SMS','open','','sms')))+'</div>';
+ save()}
+const v=i=>(S.d[i]||'').trim();
+const go=(k,val)=>{S.log.push(S.i);S.data[k]=val;S.i<STEPS.length-1?S.i++:(S.end=1,S.m.done=1)};
+const ACT={
+ open(x){S.open=S.open===x?'':x;if(x==='name'){S.d.f1=S.first;S.d.f2=S.last}},
+ help(x){S.help=S.help===x?'':x},
+ ans(x){const s=STEPS[S.i];if(s.a.find(a=>a[0]===x)[1]==='r'){S.dq=1;return}if(!S.i)S.m.name=1;go(s.h,x)},
+ state(){const x=v('st')||'Florida';if(x!=='Georgia')return S.err='The lead said Georgia. Check the agent note and choose again.';S.m.state=1;go('Accident State',x)},
+ date(){const x=v('dt'+S.i);if(!x)return S.err='Choose a date first.';go(STEPS[S.i].h,x)},
+ desc(){if(v('ds').length<20)return S.err=`Add ${20-v('ds').length} more characters.`;if([v('ty'),v('sp')].some(x=>!x||x==='Choose'))return S.err='Choose both accident types.';go('Description',v('ds'));S.data['Specific type']=v('sp')},
+ addr(){if(['a1','a2','a3','a4'].some(x=>!v(x)))return S.err='Fill in all four fields. Any made-up address works.';go('Address',[v('a4'),v('a2'),v('a1'),v('a3')].join(', '))},
+ back(){if(S.dq)S.dq=0;else if(S.end){S.end=0;S.log.pop()}else S.i=S.log.pop();S.m.back=1},
+ note(){if(v('nt')){S.notes.push(v('nt'));S.d.nt='';S.open='';S.m.note=1}},
+ call(){if(v('cd')){S.call=v('cd').replace('T',' at ')+' Eastern';S.open='';S.m.call=1}},
+ email(){if(v('em')){S.mail++;S.d.em=S.d.es='';S.open=''}},
+ sms(){if(v('sm')){S.sms.push(v('sm'));S.d.sm='';S.open='';S.m.sms=1}},
+ pass(){if(v('p1')){S.pass.push(v('p1')+' '+v('p2'));S.d.p1=S.d.p2=S.d.p3='';S.open='';S.m.pass=1}},
+ down(x){S.down.push(x);S.open='';S.m.down=1},
+ link(){S.link=1},
+ fix(){if(v('f1')){S.first=v('f1');S.last=v('f2');S.open='';if(S.first.toLowerCase()==='jordan')S.m.fix=1}},
+ reset(){S=fresh()}};
+document.querySelector('.hero').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;S.err='';if(a!=='help')S.help='';ACT[a](b.dataset.v);const id=b.id;draw();if(id)$(id)?.focus();else if(a==='open'&&S.open)$('sim').querySelector({notes:'#nt',call:'#cd',email:'#es',sms:'#sm',pass:'#p1',name:'#f1'}[S.open]||'x')?.focus()});
+for(const ev of ['input','change'])$('sim').addEventListener(ev,e=>{if(e.target.id){S.d[e.target.id]=e.target.value;save()}});
+draw();
+
+const FEAT=[
+['Notes','note comment history busy',['Press Add note, type, then press Add.','Your name and the time are added for you.'],'Write for the next person: what happened and what comes next. "Wants call after 5, asked about cost" beats "hu".'],
+['Scheduled Call','callback later schedule time appointment busy',['Press Add, set the date and time, choose the list, then Save.','See every callback under Scheduled Calls in the menu. Tick "Show only my calls" to see yours.'],'Callback times are Eastern. Convert from the lead\'s time zone before you save, and ask your team lead which list to use.'],
+['Script card','question read script yes no progress',['Read the pink-bordered card aloud, then record the answer.','The bar at the top shows how far along you are.'],'The percentage jumps near the end, so don\'t use it to promise how long is left.'],
+['Notes for agent','hint tip instructions',['Shown below some steps, with details from the lead\'s form or a tip for you.'],'This part is for you. Don\'t read it aloud.'],
+['Back and Script History','mistake misclick undo previous step',['Back returns you to the previous step.','Script History lists each step you\'ve reached.'],'On a reopened lead, check the history first so you don\'t repeat questions.'],
+['Lead data','form information details phone email',['Shows what the lead entered online and fills in as you go.'],'The form can be wrong. Confirm details instead of assuming them.'],
+['Fix Lead Name','spelling name wrong victim correct',['Edit the lead\'s name, the victim\'s name, or both, then Save.'],'The caller and the injured person may be different people. Get both names right.'],
+['Passengers','passenger family car other people',['Press Add, then enter first and last name.','Leave the phone blank to use the same number as the lead.'],'Each passenger gets their own record, with a link on this panel.'],
+['Add downline','other case dog bite ssdi workers comp fall',['Adds another case type to the same lead: SSDI, WC, Product Liability, Premises Liability or Dog Bite.','Each one has its own script and progress.'],'Check which case shows as Active before you start reading.'],
+['SMS','text message stop',['New SMS opens a message box. Press Send when it\'s ready.','Check for new messages refreshes replies.'],'If the lead has replied STOP, do not text them.'],
+['Email','email send message',['New email fills in the lead\'s address. Add a subject and message, then Send.'],'Confirm the address with the lead first.'],
+['Send Upload Link','photo document police report file upload',['Sends the lead a link for adding files. They appear under Uploaded Files.'],'Confirm the lead wants it before you press. The button says Send, so treat it as sending right away.']];
+const REB=[
+['Who are you? What do you do?','We connect accident victims with the professionals who can help get them the compensation they deserve for their auto accident.'],
+["I don't need a lawyer",'I understand your concern. Working with an attorney can ensure that your rights are protected and you receive fair compensation. They can work alongside your insurance to ensure a smooth process. Would you still be open to speaking with a lawyer for a brief consultation?'],
+["I'm not injured / I'm not hurt",'I appreciate your honesty. Keep in mind that sometimes injuries might not be immediately apparent and could surface later. Speaking with a lawyer can help you understand your options in case any issues arise. Would you be interested in connecting with an attorney to explore your situation?'],
+["I can't afford a lawyer / no money",'I completely understand your concern. Many lawyers offer free consultations and work on a contingency basis, meaning they only get paid if you win your case. This way, there are no upfront costs for you. Would you like me to connect you with a lawyer who can explain how the auto accident process works?'],
+["I'm too busy, call back later",'The qualification process only takes a few minutes and is time-sensitive. Afterwards, you can decide when to speak to a legal professional. Should we keep going so you can get back to your day?'],
+["I'm not sure I qualify","Well, that's why we're here! Because we are a matching service with a wide attorney network, you might be surprised at what we are able to offer. Should we proceed?"],
+["I'm not interested right now",'Just so I understand, you have already received the compensation you feel you deserve for your auto accident?'],
+['Other attorneys turned me down',"I understand how frustrating that can be. Can you tell me why they decided not to work with you? I can only speak for what we do. Our job is to get you to an attorney to possibly help you with handling your accident. Let's see if we can get you some help."],
+["This is overwhelming, I'm done",'I can understand that. Our job is to help you get the settlement you deserve. I do understand how frustrating this can be. Let us take a shot at it. I just have a couple more questions, and I can get you over to an attorney.']];
+const none='<p>Nothing matches. Try a shorter word.</p>';
+const df=()=>{const q=$('ff').value.toLowerCase().trim();$('flist').innerHTML=FEAT.filter(f=>f.flat().join(' ').toLowerCase().includes(q)).map(f=>`<article><h3>${f[0]}</h3><ul>${f[2].map(x=>`<li>${x}</li>`).join('')}</ul><p class="watch">${f[3]}</p></article>`).join('')||none};
+const dr=()=>{const q=$('rf').value.toLowerCase().trim();$('rlist').innerHTML=REB.filter(r=>r.join(' ').toLowerCase().includes(q)).map((r,i)=>`<details ${i?'':'open'}><summary>"${r[0]}"</summary><p>${r[1]}</p></details>`).join('')||none};
+$('ff').oninput=df;$('rf').oninput=dr;df();dr();
+
+const DAYS=[['Day one: learn the screen',['Watch a trainer work one full practice lead','Complete all ten missions on this page','Repeat the practice call without the hints','Read the feature guide and the button colors','In pairs: one person objects, the other finds the rebuttal','Practice transferring in Five9 with a trainer','Listen to live calls with an experienced agent']],
+['Day two: go live with support',['Score eight out of eight on the quiz','Role-play one qualified and one unqualified lead','Schedule a callback in Eastern time without help','Take first live calls with a trainer listening','Review your notes and dispositions together','Fix one thing, then take the next set of calls','Get trainer sign-off to work on your own']]];
+$('days').innerHTML=DAYS.map((d,i)=>`<div><h3>${d[0]}</h3>${d[1].map((x,j)=>`<label class="tick"><input type="checkbox" id="t${i}${j}" ${P.t['t'+i+j]?'checked':''}><span>${x}</span></label>`).join('')}</div>`).join('');
+$('days').onchange=e=>{P.t[e.target.id]=e.target.checked;save()};
+
+const QZ=[
+['You enter a phone number and an older record opens. What do you do first?',['Start reading from the first question','Read the notes and script history','Go back and start a new record'],1,'A number already in Amp\'d reopens its existing record. The notes tell you what has already happened.'],
+['A lead in Phoenix wants a call at 3:00 PM their time in January. What time do you enter?',['3:00 PM','1:00 PM','5:00 PM'],2,'Scheduled calls use Eastern, which is two hours ahead of Phoenix in winter.'],
+['The lead says they already have an attorney. Which button do you press?',['Yes, the red one','No, the green one','Continue, to skip it'],0,'Record what the lead said, even when it is the red answer.'],
+['The form says Florida, but the lead says Georgia. What do you select?',['Florida, to match the form','Georgia, as the lead said','Either, and leave a note'],1,'The form is a starting point. The lead\'s confirmed answer goes in the script.'],
+['Two friends were also in the car. Where do they go?',['In a note on this lead','Under Add downline','Under Passengers'],2,'Passengers gives each person their own record.'],
+['The lead also mentions a dog bite. What do you use?',['Add downline','Fix Lead Name','Passengers'],0,'A downline adds another case type to the same lead.'],
+['The text history shows the lead replied STOP. What now?',['Send one last text to apologize','Do not text them','Text from a different lead record'],1,'STOP means no more texts.'],
+['The lead qualifies. Where do you transfer the call?',['In Amp\'d, with Transfer call','By text message','In Five9'],2,'You qualify in Amp\'d and transfer in the dialer.']];
+const dq=()=>{$('qz').innerHTML=QZ.map((q,i)=>{const a=P.q[i],d=a!=null;return `<fieldset><legend>${q[0]}</legend>${q[1].map((o,j)=>`<button class="opt ${d&&j===q[2]?'ok':d&&j===a?'bad':''}" id="q${i}${j}" data-q="${i}" data-o="${j}" ${d?'aria-disabled="true"':''}>${o}${d&&j===q[2]?' (correct)':d&&j===a?' (your answer)':''}</button>`).join('')}${d?`<p>${q[3]}</p>`:''}</fieldset>`}).join('');
+ const n=Object.keys(P.q).length,r=QZ.filter((q,i)=>P.q[i]===q[2]).length;$('score').textContent=n<8?`${n} of 8 answered`:r===8?'8 out of 8. Tell your trainer you\'re ready.':`${r} out of 8. Review the answers above and try again.`};
+$('qz').onclick=e=>{const b=e.target.closest('.opt');if(!b||P.q[b.dataset.q]!=null)return;P.q[b.dataset.q]=+b.dataset.o;save();dq();$(b.id).focus()};
+$('again').onclick=()=>{P.q={};save();dq()};dq();
+}</script></body></html>
